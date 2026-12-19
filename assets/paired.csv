@@ -1,0 +1,17 @@
+trace,method,latency_ms
+A,Baseline,43.3
+A,Indexed,35.8
+B,Baseline,50.5
+B,Indexed,42.9
+C,Baseline,40.1
+C,Indexed,42.9
+D,Baseline,56.4
+D,Indexed,47.6
+E,Baseline,63.2
+E,Indexed,49.7
+F,Baseline,68.5
+F,Indexed,58.2
+G,Baseline,72.1
+G,Indexed,73.3
+H,Baseline,78.9
+H,Indexed,61.4

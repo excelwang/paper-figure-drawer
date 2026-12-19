@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="178mm" height="63mm" viewBox="0 0 712 252" role="img" aria-labelledby="title desc">
+  <title id="title">Looking up the same key by a full scan and an inverted index</title>
+  <desc id="desc">Illustrative records A C B D B C A D. Both methods return IDs 2 and 6 for key C. The lower panel assumes a precomputed index.</desc>
+  <style>
+    text { font-family: "Liberation Sans", Arial, sans-serif; font-size: 13px; fill: #1a3547 }
+    .heading { font-weight: bold; font-size: 16px }
+    .direct { font-size: 12px; fill: #405e70 }
+    .match { font-weight: bold; fill: #075c56 }
+    .inverse { font-weight: bold; fill: #fff }
+    .row { text-anchor: middle }
+    .rule { fill: none; stroke: #99adba; stroke-width: 1 }
+    .flow { fill: none; stroke: #415d70; stroke-width: 1.35 }
+    .active { fill: #086a60 }
+    .shade { fill: #edf3f6 }
+  </style>
+  <rect width="712" height="252" fill="white"/>
+  <g id="scan">
+    <text x="10" y="21" class="heading">a</text><text x="33" y="21" class="heading">Full scan</text>
+    <text x="193" y="21">Compare the query key with each record.</text>
+    <g id="scan-query" class="row">
+      <text x="38" y="62" class="direct">Query</text>
+      <text x="38" y="94" class="heading match">C</text>
+      <path d="M65 88H107m-7-5 7 5-7 5" class="flow"/>
+    </g>
+    <g id="records" class="row">
+      <text x="149" y="62" class="direct">ID</text>
+      <text x="149" y="94" class="direct">Key</text>
+      <rect x="180" y="71" width="384" height="34" class="shade"/>
+      <path d="M228 71v34m48-34v34m48-34v34m48-34v34m48-34v34m48-34v34m48-34v34" class="rule"/>
+      <rect x="228" y="71" width="48" height="34" class="active"/>
+      <rect x="420" y="71" width="48" height="34" class="active"/>
+      <text x="204" y="62">1</text><text x="252" y="62" class="match">2</text>
+      <text x="300" y="62">3</text><text x="348" y="62">4</text>
+      <text x="396" y="62">5</text><text x="444" y="62" class="match">6</text>
+      <text x="492" y="62">7</text><text x="540" y="62">8</text>
+      <text x="204" y="93">A</text><text x="252" y="93" class="inverse">C</text>
+      <text x="300" y="93">B</text><text x="348" y="93">D</text>
+      <text x="396" y="93">B</text><text x="444" y="93" class="inverse">C</text>
+      <text x="492" y="93">A</text><text x="540" y="93">D</text>
+    </g>
+    <g id="scan-result" class="row">
+      <path d="M579 88H620m-7-5 7 5-7 5" class="flow"/>
+      <text x="666" y="62" class="direct">Result IDs</text>
+      <text x="666" y="94" class="heading match">2, 6</text>
+    </g>
+  </g>
+  <path d="M10 126H702" class="rule"/>
+  <g id="index" transform="translate(0 126)">
+    <text x="10" y="21" class="heading">b</text><text x="33" y="21" class="heading">Inverted index</text>
+    <text x="193" y="21">Read the precomputed posting list for the query key.</text>
+    <g id="index-query" class="row">
+      <text x="38" y="62" class="direct">Query</text>
+      <text x="38" y="94" class="heading match">C</text>
+      <path d="M65 88H107m-7-5 7 5-7 5" class="flow"/>
+    </g>
+    <g id="postings" class="row">
+      <text x="149" y="62" class="direct">Key</text>
+      <text x="149" y="94" class="direct">IDs</text>
+      <rect x="180" y="71" width="384" height="34" class="shade"/>
+      <path d="M276 71v34m96-34v34m96-34v34" class="rule"/>
+      <rect x="372" y="71" width="96" height="34" class="active"/>
+      <text x="228" y="62">A</text><text x="324" y="62">B</text>
+      <text x="420" y="62" class="match">C</text><text x="516" y="62">D</text>
+      <text x="228" y="93">1, 7</text><text x="324" y="93">3, 5</text>
+      <text x="420" y="93" class="inverse">2, 6</text><text x="516" y="93">4, 8</text>
+    </g>
+    <g id="index-result" class="row">
+      <path d="M579 88H620m-7-5 7 5-7 5" class="flow"/>
+      <text x="666" y="62" class="direct">Result IDs</text>
+      <text x="666" y="94" class="heading match">2, 6</text>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,3 @@
+interface:
+  display_name: "Paper Figure Drawer"
+  short_description: "绘制论文数据图、多面板图和可编辑方法图，核对数据与出版尺寸"

@@ -1,0 +1,10 @@
+{
+  "data": "paired.csv",
+  "width_mm": 89,
+  "height_mm": 68,
+  "panels": [
+    {"kind": "paired", "pair_id": "trace", "x": "method", "y": "latency_ms",
+     "order": ["Baseline", "Indexed"], "title": "Simulated traces",
+     "xlabel": "", "ylabel": "Query latency (ms)"}
+  ]
+}

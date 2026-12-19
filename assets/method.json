@@ -1,0 +1,12 @@
+{
+  "width_mm": 178, "height_mm": 50, "font_pt": 8.5,
+  "formats": ["pdf", "svg", "png", "drawio", "pptx"],
+  "nodes": [
+    {"id":"input", "col":0, "row":0.5, "title":"Query trace", "note":"Matched inputs", "role":"input"},
+    {"id":"base", "col":1, "row":0, "title":"Full scan", "note":"Baseline"},
+    {"id":"index", "col":1, "row":1, "title":"Index lookup", "note":"Candidate", "role":"focus"},
+    {"id":"join", "col":2, "row":0.5, "title":"Match by ID", "note":"Check both runs"},
+    {"id":"plot", "col":3, "row":0.5, "title":"Latency plot", "note":"One line per trace", "role":"output"}
+  ],
+  "edges": [["input","base"],["input","index"],["base","join"],["index","join"],["join","plot"]]
+}
